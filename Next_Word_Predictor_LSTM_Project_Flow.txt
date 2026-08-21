@@ -1,0 +1,124 @@
+                ┌─────────────────────────┐
+                │      FAQ TEXT DATA      │
+                │ Data Science Mentorship │
+                │        Program          │
+                └────────────┬────────────┘
+                             ↓
+                ┌─────────────────────────┐
+                │    TEXT PREPROCESSING   │
+                │  • Split into sentences │
+                │  • Clean/prepare text   │
+                └────────────┬────────────┘
+                             ↓
+                ┌─────────────────────────┐
+                │       TOKENIZATION      │
+                │   Keras Tokenizer       │
+                │                         │
+                │ Word → Integer ID       │
+                │ e.g. "machine" → 25     │
+                └────────────┬────────────┘
+                             ↓
+                ┌─────────────────────────┐
+                │   SEQUENCE GENERATION   │
+                │                         │
+                │ [what, is]              │
+                │ [what, is, machine]     │
+                │ [what, is, machine, ...]│
+                └────────────┬────────────┘
+                             ↓
+                ┌─────────────────────────┐
+                │         PADDING         │
+                │                         │
+                │ All sequences → length  │
+                │          56             │
+                └────────────┬────────────┘
+                             ↓
+                ┌─────────────────────────┐
+                │      X AND Y SPLIT      │
+                │                         │
+                │ X = Input sequence      │
+                │ Y = Next word           │
+                └────────────┬────────────┘
+                             ↓
+                ┌─────────────────────────┐
+                │    ONE-HOT ENCODING     │
+                │                         │
+                │ Next word → 283 classes │
+                └────────────┬────────────┘
+                             ↓
+              ╔══════════════════════════════╗
+              ║       LSTM MODEL             ║
+              ║                              ║
+              ║ Input (56)                   ║
+              ║      ↓                       ║
+              ║ Embedding (283, 100)         ║
+              ║      ↓                       ║
+              ║ LSTM (150 units)             ║
+              ║      ↓                       ║
+              ║ Dense (283 + Softmax)        ║
+              ╚══════════════╤═══════════════╝
+                             ↓
+                ┌─────────────────────────┐
+                │        TRAINING         │
+                │                         │
+                │ Optimizer: Adam         │
+                │ Epochs: 100             │
+                │ Loss: Categorical CE   │
+                └────────────┬────────────┘
+                             ↓
+                ┌─────────────────────────┐
+                │      TRAINED MODEL      │
+                └────────────┬────────────┘
+                             ↓
+                    ┌──────────────────┐
+                    │   USER INPUT     │
+                    │                  │
+                    │ "mail"           │
+                    │                  │
+                    │ Words to predict │
+                    │       = 5        │
+                    └────────┬─────────┘
+                             ↓
+                ┌─────────────────────────┐
+                │       TOKENIZATION      │
+                └────────────┬────────────┘
+                             ↓
+                ┌─────────────────────────┐
+                │         PADDING         │
+                │       length = 56       │
+                └────────────┬────────────┘
+                             ↓
+                ┌─────────────────────────┐
+                │     MODEL PREDICTION    │
+                │                         │
+                │ Softmax → 283           │
+                │ probabilities           │
+                └────────────┬────────────┘
+                             ↓
+                ┌─────────────────────────┐
+                │    ARGMAX / WORD ID     │
+                │                         │
+                │ Highest probability     │
+                │ → predicted word        │
+                └────────────┬────────────┘
+                             ↓
+                    ┌──────────────────┐
+                    │ ADD WORD TO TEXT │
+                    │                  │
+                    │ "mail please"    │
+                    └────────┬─────────┘
+                             ↓
+                    ┌──────────────────┐
+                    │ PREDICT AGAIN    │
+                    │                  │
+                    │ "mail please     │
+                    │  contact..."     │
+                    └────────┬─────────┘
+                             ↓
+                    ┌──────────────────┐
+                    │ REPEAT N TIMES   │
+                    └────────┬─────────┘
+                             ↓
+                ╔═════════════════════════╗
+                ║   FINAL GENERATED TEXT  ║
+                ╚═════════════════════════╝
